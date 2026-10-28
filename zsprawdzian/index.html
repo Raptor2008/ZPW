@@ -1,0 +1,129 @@
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Zdarzenia w jQuery – wersja D</title>
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js"
+        integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" crossorigin="anonymous">
+        </script>
+    <script>
+        $(document).ready(function () {
+
+            ////z1
+
+            let input1 = "";
+
+            $('#szukaj').on('input', function () {
+
+                input1 = $(this).val();
+
+                if (input1.trim() !== "") {
+                    $('#wynik').text(input1).css('color', 'black')
+                } else {
+                    $('#wynik').text("Wpisz frazę!").css('color', 'red')
+                }
+            })
+
+            $(document).on("keydown keypress", function () {
+                if (event.key == 'Escape') {
+                    $('#szukaj').text('')
+                    $('#wynik').text('')
+                }
+            })
+
+
+            ///z2
+
+            $('#haslo').on('input', function () {
+                if ($(this).val().length < 6) {
+                    $('#sila').text('slabe').css('color', 'red')
+                } else if ($(this).val().length >= 6 && $(this).val().length <= 9) {
+                    $('#sila').text('srednie').css('color', 'orange')
+                } else if ($(this).val().length > 9) {
+                    $('#sila').text('silne').css('color', 'green')
+                }
+            })
+
+
+            /////z3
+            $('#logowanie').submit(function (e) {
+                e.preventDefault()
+
+                if ($("#login") == '' || $('#pass') == '') {
+                    $('#info').text('Podaj login')
+                } else if ($('#pass').val().length <= 6) {
+                    $("#info").text("Hasło za krótkie")
+                } else if ($('#login').val() == '') {
+                    $("#info").text("Podaj login")
+                } else {
+                    $("#info").text("witaj, " + $('#login').val() + " !")
+                }
+            })
+
+            /////z5
+
+            $(".dodatek").change(function () {
+                let cena = 20
+                $(".dodatek").each(function () {
+                    if ($(this).is(':checked')) {
+                        cena = cena + Number($(this).val());
+                    }
+                })
+
+                $("#suma").text(cena)
+
+            })
+
+            ///z6
+
+            $('#licz').click(function(){
+                if($('#waga').val().trim() == "" || $('#wzrost').val().trim() == ""){
+                    $("#bmi").text("puste pola lub pole")
+                }else if (isNaN($('#waga').val()) || isNaN( $('#wzrost').val())){
+                    $("#bmi").text("nie liczby")
+                }else if ($('#waga').val() > 20 && $('#waga').val() < 300 || $('#wzrost').val() > 100 && $('#wzrost').val() < 250){
+                    let bmi = $('#waga').val()/($('#wzrost').val()/100) * ($('#wzrost').val()/100)
+                    $('#bmi').text(bmi)
+                }
+            })
+        })
+    </script>
+    <style>
+
+    </style>
+</head>
+
+<body>
+    <input type="text" id="szukaj" placeholder="Szukaj...">
+    <p id="wynik"></p>
+
+
+    <input type="password" id="haslo">
+    <p id="sila"></p>
+
+
+    <form id="logowanie">
+        <input type="text" id="login" placeholder="Login">
+        <input type="password" id="pass" placeholder="Hasło">
+        <button type="submit">Zaloguj</button>
+    </form>
+    <p id="info"></p>
+
+
+
+
+    <label><input type="checkbox" class="dodatek" value="3"> Ser (3 zł)</label>
+    <label><input type="checkbox" class="dodatek" value="5"> Szynka (5 zł)</label>
+    <label><input type="checkbox" class="dodatek" value="4"> Pieczarki (4 zł)</label>
+    <p>Cena: <span id="suma">20</span> zł</p>
+    <label><input type="checkbox" id="akcept"> Potwierdzam zamówienie</label>
+    <button id="zamow" disabled>Zamów</button>
+
+
+    <input type="text" id="waga" placeholder="Waga (kg)">
+    <input type="text" id="wzrost" placeholder="Wzrost (cm)">
+    <button id="licz">Oblicz</button>
+    <p id="bmi"></p>
+</body>
+
+</html>
