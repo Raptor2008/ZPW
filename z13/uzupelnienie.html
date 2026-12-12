@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zadanie jQuery 14</title>
+    <!-- Ćwiczenie uzupełniające, na podstawie https://github.com/Dami97pl/ZPW/tree/main/jquery -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    
+    <script>
+        $(document).ready(function(){
+            $('#sprawdz').click(function(){
+                let imie = $('#imie').val().trim()
+                if(imie == ''){
+                    $('#blad').text('Podaj imię').css('color', 'red')
+                }else{
+                    $('#blad').text('Twoje imię to: ' + imie).css('color', 'green')
+                }
+            })
+
+            $('#formularz').submit(function(e){
+                e.preventDefault()
+                let nazwisko = $('#nazwisko').val().trim()
+                if(nazwisko == ''){
+                    $('#blad2').text('Podaj nazwisko').css('color', 'red')
+                }else{
+                    $('#blad2').text('Wysłano formularz').css('color', 'green')
+                }
+            })
+
+            $('#sprawdzWiek').click(function(){
+                let tekst = $('#wiek').val().trim()
+                let wiek = Number(tekst)
+                if(tekst == '' || !Number.isInteger(wiek) || wiek < 0 || wiek > 120){
+                    $('#bladWiek').text('Podaj poprawny wiek').css('color', 'red')
+                }else{
+                    $('#bladWiek').text('Wiek: ' + wiek).css('color', 'green')
+                }
+            })
+
+            $('#sprawdzOcene').click(function(){
+                let ocena = Number($('#ocena').val())
+                if(!Number.isInteger(ocena) || ocena < 1 || ocena > 6){
+                    $('#bladOcena').text('Ocena musi być od 1 do 6').css('color', 'red')
+                }else{
+                    $('#bladOcena').text('Ocena: ' + ocena).css('color', 'green')
+                }
+            })
+        })
+    </script>
+</head>
+<body>
+    <input type="text" id="imie" placeholder="Imię">
+    <button id="sprawdz">Sprawdź</button>
+    <p id="blad"></p>
+    <hr>
+    <form id="formularz">
+        <input type="text" id="nazwisko" placeholder="Nazwisko">
+        <button type="submit">Wyślij</button>
+    </form>
+    <p id="blad2"></p>
+    <hr>
+    <input type="text" id="wiek" placeholder="Wiek">
+    <button id="sprawdzWiek">Sprawdź</button>
+    <p id="bladWiek"></p>
+    <input type="text" id="ocena" placeholder="Ocena">
+    <button id="sprawdzOcene">Sprawdź</button>
+    <p id="bladOcena"></p>
+</body>
+</html>

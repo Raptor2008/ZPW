@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zadanie jQuery 3</title>
+    <!-- Ćwiczenie uzupełniające, na podstawie https://github.com/Dami97pl/ZPW/tree/main/jquery -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <style>
+        #kwadrat {
+            width: 150px;
+            height: 150px;
+            background-color: lightgrey;
+        }
+    </style>
+    <script>
+        $(document).ready(function(){
+            $('#przywitaj').click(function(){
+                $('#komunikat').text('Cześć!')
+            })
+
+            $('#kwadrat').click(function(){
+                $(this).css('background-color', 'red')
+            })
+
+            $('#resetuj').click(function(){
+                $('#kwadrat').css('background-color', 'lightgrey')
+                $('#komunikat').text('')
+            })
+        })
+    </script>
+</head>
+<body>
+    <button id="przywitaj">Przywitaj się</button>
+    <button id="resetuj">Resetuj</button>
+    <p id="komunikat"></p>
+    <div id="kwadrat"></div>
+</body>
+</html>
