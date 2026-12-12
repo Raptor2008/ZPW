@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Zadanie Bootstrap 5</title>
+    <!-- Ćwiczenie uzupełniające, na podstawie https://github.com/Dami97pl/ZPW/tree/main/bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    
+</head>
+<body>
+    <header class="bg-dark text-white p-3">
+        <h1>Schronisko „Łapa”</h1>
+        <p>Każde zwierzę zasługuje na dom.</p>
+        <nav aria-label="Ścieżka">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="#" class="text-white">Strona główna</a></li>
+                <li class="breadcrumb-item"><a href="#adopcja" class="text-white">Adopcja</a></li>
+                <li class="breadcrumb-item active text-light">Zwierzęta do adopcji</li>
+            </ol>
+        </nav>
+    </header>
+    <main class="container-fluid py-3">
+        <div class="alert alert-warning alert-dismissible fade show">
+            W dniach 24–26 grudnia schronisko jest nieczynne. Zapraszamy od 27 grudnia.
+            <button class="btn-close" data-bs-dismiss="alert" aria-label="Zamknij"></button>
+        </div>
+        <div id="schronisko" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#schronisko" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slajd 1"></button>
+                <button type="button" data-bs-target="#schronisko" data-bs-slide-to="1" aria-label="Slajd 2"></button>
+                <button type="button" data-bs-target="#schronisko" data-bs-slide-to="2" aria-label="Slajd 3"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <div class="bg-primary text-white text-center p-5">
+                        <h3>Adoptuj, nie kupuj</h3>
+                        <p>Zwierzęta czekają na dom</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="bg-success text-white text-center p-5">
+                        <h3>Dzień otwarty</h3>
+                        <p>Odwiedź nas w sobotę</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="bg-secondary text-white text-center p-5">
+                        <h3>Wolontariat</h3>
+                        <p>Pomóż w opiece nad zwierzętami</p>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#schronisko" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span><span class="visually-hidden">Poprzedni</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#schronisko" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span><span class="visually-hidden">Następny</span>
+            </button>
+        </div>
+        <section class="row mt-4" id="adopcja">
+            <div class="col-12 col-lg-8">
+                <h2>Czekają na dom</h2>
+                <div class="row row-cols-1 row-cols-md-3 g-3">
+                    <div class="col">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">Reks</h5>
+                                <p class="card-text">Pies, 3 lata</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">Luna</h5>
+                                <p class="card-text">Kotka, 2 lata</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">Max</h5>
+                                <p class="card-text">Pies, 5 lat</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <aside class="col-12 col-lg-4 mt-3 mt-lg-0">
+                <h2>Adopcja</h2>
+                <p>Odwiedź schronisko i poznaj zwierzęta.</p>
+            </aside>
+        </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
