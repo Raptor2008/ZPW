@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zadanie jQuery 10</title>
+    <!-- Ćwiczenie uzupełniające, na podstawie https://github.com/Dami97pl/ZPW/tree/main/jquery -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <style>
+        .card {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 5px;
+            cursor: pointer;
+        }
+    </style>
+    <script>
+        $(document).ready(function(){
+            let licznik = 0
+
+            $('#dodaj').click(function(){
+                let liczba = Math.floor(Math.random() * 100) + 1
+                let szerokosc = Math.floor(Math.random() * 151) + 100
+                let wysokosc = Math.floor(Math.random() * 151) + 100
+                let r = Math.floor(Math.random() * 256)
+                let g = Math.floor(Math.random() * 256)
+                let b = Math.floor(Math.random() * 256)
+
+                let karta = $('<div>').addClass('card').text(liczba)
+                karta.css({
+                    'width': szerokosc + 'px',
+                    'height': wysokosc + 'px',
+                    'background-color': 'rgb(' + r + ',' + g + ',' + b + ')'
+                })
+                $('#container').append(karta)
+                licznik++
+                $('#licznik').text(licznik)
+            })
+
+            $('#usun').click(function(){
+                $('#container').empty()
+                licznik = 0
+                $('#licznik').text(licznik)
+            })
+
+            $('#container').on('click', '.card', function(){
+                let liczba = Number($(this).text())
+                if(liczba % 2 == 0){
+                    $(this).css('background-color', 'blue')
+                }else{
+                    $(this).css('background-color', 'red')
+                }
+            })
+
+            $('#container').on('dblclick', '.card', function(){
+                $(this).remove()
+                licznik--
+                $('#licznik').text(licznik)
+            })
+        })
+    </script>
+</head>
+<body>
+    <button id="dodaj">Dodaj kartę</button>
+    <button id="usun">Usuń wszystkie</button>
+    <p>Liczba kart: <span id="licznik">0</span></p>
+    <div id="container"></div>
+</body>
+</html>
